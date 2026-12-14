@@ -1,6 +1,35 @@
 # 酒鬼女神，堂堂脱离纸片人！
 
-《酒鬼女神》（Drunken Goddess Reflux）非官方 Mod。两个完整包可单独使用，也可以一起安装。
+《酒鬼女神》（Drunken Goddess Reflux）非官方 Mod。
+
+**[下载三合一更新包](https://github.com/dasherboy1996-tech/jiugui-nvshen/raw/refs/heads/main/Fam-Trio-4.8-1.1-0.9.zip)** · 可单独安装，包含脚本源码和中文说明。
+
+## 尾巴摇摆、逃跑追逐与无尽酒局
+
+**畅饮会暂停本次游戏的存档写入。** 先保存正常进度，备份存档。结束畅饮后请完全退出游戏再重开，回到标题画面不会解除保护。
+
+### 安装
+
+1. Windows Steam 版需先安装 [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/experimental-latest)。关闭游戏，在 Steam 中浏览本地文件，找到 `PUKEY_GODDESS_SHOT_TRICK\Binaries\Win64\ue4ss\Mods`。
+2. 完整解压压缩包到独立目录。需要尾巴时双击 `Build-Tail.cmd`，等到绿色的 `OK - 240 frames`。它会用 Windows PowerShell 和随包 C# 源码在解压目录生成动画，预留约 400 MB 空间。只装追逐或畅饮可跳过这一步。
+3. 从解压后的 `Mods` 中选取需要的文件夹，放入游戏的 `ue4ss\Mods`。请勿多套一层 Mods。升级前先将同名旧目录移出并保留，需要时复制旧的 `bar-calibration-*.txt` 到新转向目录。卸载时退出游戏，移出对应文件夹，恢复旧版即可。
+4. 已装点击互动 v0.3 的玩家可备份 `FamDarling\Scripts\main.lua`，再用 `Source\Darling-compatible.lua` 替换它并改名为 `main.lua`，让尾巴在点击互动时让出贴图。未安装点击互动可略过。
+
+| 模块 | 玩法 |
+| --- | --- |
+| FamDirectionTest 4.8 | 在吧台正中看向女神按 F7，移到希望切换侧身的位置按 F6 保存。F4 开关摆尾，F5 重标，F8 恢复原版或重新启用。正面会加大摆幅，侧面和背面也会摆动。 |
+| FamEscape 1.1 | 对决中点右下角「逃跑」，离座后用 WASD 移动。窥视、走廊脚步和被抓演出后返回酒局。F3 仅用于中断，已结算的酒量不会因此撤销。 |
+| FamEndless 0.9 测试版 | 在吧台对话时点「畅饮」，看到保护提示后再选「和梵一决胜负」进入原版对决。双方突破酒量上限，跳过道具与诡计，醉酒效果逐层增加。J 开关随机选酒，喝酒仍由玩家操作。本版针对选酒及 Esc 卡住做了修复，仍需更多实测。 |
+
+畅饮测试键仅在对局中有效。K 切换动画，U 重播，L 切换醉酒特效，P 退出预览。遇到保护失败提示请退出游戏，勿继续对局。
+
+畅饮通过随包的 `guard.ps1` 在本地备份并以只读共享方式保持打开 GameData.sav 和 SystemData.sav，直至游戏进程结束。备份位于 `FamEndless\Backups`，请保留。没有正常存档的玩家请先游玩并存档，重启后再试。游戏更新或其他 Mod 可能影响兼容性。
+
+非官方同人 Mod，角色与游戏素材权利归 Alliance Arts Inc. 及相应权利人所有。
+
+
+<details>
+<summary>点击互动 v0.3、旧版转向 V4.2 与详细前置说明</summary>
 
 **[下载点击互动 v0.3](https://github.com/dasherboy1996-tech/jiugui-nvshen/raw/refs/heads/main/FamDarling-v0.3.zip)**　·　[查看互动脚本](FamDarling-v0.3.lua)　·　[下载吧台转向 V4.2](https://github.com/dasherboy1996-tech/jiugui-nvshen/raw/refs/heads/main/FamDirectionTest-v4.2.zip)
 
@@ -55,3 +84,5 @@ V4.2 使用 V4.1 的水平朝向脚本，配合三张 1110 × 2156 透明贴图�
 要卸载，请关闭游戏，将 `FamDirectionTest` 文件夹移出 `ue4ss\Mods`。若按键无响应，可在 `Win64\ue4ss\UE4SS.log` 中搜索 `[FamDirectionTest]`，确认已加载 v4.1 脚本并依次出现 `Front marked` 和 `Side boundary marked`。
 
 角色与原作相关权利归 Alliance Arts Inc. 及相应权利人所有，角色原设计为 odyk。吧台侧身和背身贴图为 AI 辅助绘制的同人作品。吧台材质定位参考了 [Gaiser147 的 PUKEY-Mods](https://github.com/Gaiser147/PUKEY-Mods)。本项目与官方无关联。
+
+</details>
